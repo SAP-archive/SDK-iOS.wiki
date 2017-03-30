@@ -10,7 +10,7 @@ Recast.AI official iOS SDK in Swift
 
 This pod is a wrapper around the [Recast.AI](https://recast.ai) API, and allows you to:
 * [Analyse your text](https://github.com/RecastAI/SDK-iOS/wiki/Analyse-text)
-* [Manage your conversation](https://github.com/RecastAI/SDK-iOS/wiki/Build-your-bot)
+* [Manage your conversation](https://github.com/RecastAI/SDK-iOS/wiki/Manage-conversation)
 
 ## Installation
 
