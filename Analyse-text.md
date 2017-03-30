@@ -61,7 +61,7 @@ Make text request to Recast.AI API
 func makeRequest()
 {
     //Call makeRequest with string parameter to make a text request
-    self.bot?.textRequest(<#T##request: String##String#>, successHandler: <#T##(Response) -> Void#>, failureHandle: <#T##(Error) -> Void#>)
+    self.bot?.analyseText(<#T##request: String##String#>, successHandler: <#T##(Response) -> Void#>, failureHandle: <#T##(Error) -> Void#>)
 }
 ```
 
@@ -88,7 +88,7 @@ func makeFileRequest()
     {
         let url = URL(string: self.requestTextField.text!)!
         //Call makeRequest with string parameter to make a text request
-        self.bot?.fileRequest(<#T##audioFileURL: URL##URL#>, successHandler: <#T##(Response) -> Void#>, failureHandle: <#T##(Error) -> Void#>)
+        self.bot?.analyseFile(<#T##audioFileURL: URL##URL#>, successHandler: <#T##(Response) -> Void#>, failureHandle: <#T##(Error) -> Void#>)
     }
 }
 ```
