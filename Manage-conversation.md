@@ -1,27 +1,27 @@
-You can use the [Recast.AI](https://recast.ai) API to bring your bot to life !
+You can use the [SAP Conversational AI](https://cai.tools.sap) API to bring your bot to life !
 
-Once you have created your bot on the [platform](https://recast.ai) and built your conversation flow in the **Build** tab of your bot's page, you can use this SDK to make it interact with the world.
+Once you have created your bot on the [platform](https://cai.tools.sap) and built your conversation flow in the **Build** tab of your bot's page, you can use this SDK to make it interact with the world.
 
 You can jump at the end of this page if you're looking for more detail on the **Conversation** returned by a call to the *converseText* method.
 
 ## Usage
 
-Start by instantiating either a **RecastAIClient**, as shown below:
+Start by instantiating either a **SapcaiClient**, as shown below:
 
 ```swift
-import RecastAI
+import sapcai
 
 class ViewController: UIViewController
 {
     //Vars
-    var bot : RecastAIClient?
+    var bot : SapcaiClient?
 
     override func viewDidLoad()
     {
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
-        self.bot = RecastAIClient(token : "YOUR_TOKEN")
-        self.bot = RecastAIClient(token : "YOUR_TOKEN", language: "YOUR_LANGUAGE")
+        self.bot = SapcaiClient(token : "YOUR_TOKEN")
+        self.bot = SapcaiClient(token : "YOUR_TOKEN", language: "YOUR_LANGUAGE")
     }
 }
 ```
@@ -32,7 +32,7 @@ You can then interact with it using the *converseText* method, as follows:
 
 ```swift
 /**
-Make text request to Recast.AI API
+Make text request to SAP Conversational AI API
 */
 @IBAction func makeRequest()
 {
@@ -48,7 +48,7 @@ You can also send a *.wav* file for your bot to understand, as shown below:
 
 ```swift
 /**
-Make File request to Recast.AI API
+Make File request to SAP Conversational AI API
 */
 func makeFileRequest()
 {
@@ -73,11 +73,11 @@ In the response you get from calling *converseText*, you can access action objec
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         let action = response.action
     }
@@ -129,11 +129,11 @@ An instance of the Conversation class provides each of the following attributes:
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         print(response.reply())
     }
@@ -149,11 +149,11 @@ An instance of the Conversation class provides each of the following attributes:
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         let nextAction = response.nextAction()
         print(nextAction.slug)
@@ -172,11 +172,11 @@ If there is no key parameter provided, the entire memory is returned
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         print(response.get('location'))
     }
@@ -204,11 +204,11 @@ Please note that you can only set the value that has an existing key in the conv
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         response.setMemory([
             ingredient: [
@@ -235,11 +235,11 @@ If no key is given, the entire memory will be reset.
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         print(response.resetMemory('location'))
         print(response.resetMemory())
@@ -258,11 +258,11 @@ This method allows you to reset the entire conversation, from its memory to its 
     /**
      Method called when the converse request was successful
      
-     - parameter response: the response returned from the Recast API
+     - parameter response: the response returned from the SAP Conversational AI API
      
      - returns: void
      */
-    func recastRequestDone(_ response : ConverseResponse)
+    func sapcaiRequestDone(_ response : ConverseResponse)
     {
         print(response.resetConversation())
     }
