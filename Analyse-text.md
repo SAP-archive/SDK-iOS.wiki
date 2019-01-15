@@ -1,25 +1,25 @@
-You can use the [Recast.AI](http://recast.ai) API to analyse your text or your audio file, and extract useful information from it.
+You can use the [SAP Conversational AI](http://cai.tools.sap) API to analyse your text or your audio file, and extract useful information from it.
 
 You can jump at the end of this page if you're looking for more details on the **Response** returned by the calls to *analyseText* and *analyseFile* methods.
 
 ## Usage
 
-Start by instantiating a **RecastAIClient**, as shown below:
+Start by instantiating a **SapcaiClient**, as shown below:
 
 ```swift
-import RecastAI
+import sapcai
 
 class ViewController: UIViewController
 {
     //Vars
-    var bot : RecastAIClient?
+    var bot : SapcaiClient?
 
     override func viewDidLoad()
     {
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
-        self.bot = RecastAIClient(token : "YOUR_TOKEN")
-        self.bot = RecastAIClient(token : "YOUR_TOKEN", language: "YOUR_LANGUAGE")
+        self.bot = SapcaiClient(token : "YOUR_TOKEN")
+        self.bot = SapcaiClient(token : "YOUR_TOKEN", language: "YOUR_LANGUAGE")
     }
 }
 ```
@@ -29,34 +29,30 @@ class ViewController: UIViewController
 The Client can be instanciated with a token and a language (both optional).
 
 ```swift
-let bot = RecastAIClient(token : "YOUR_TOKEN", language: "YOU_LANGUAGE")
+let bot = SapcaiClient(token : "YOUR_TOKEN", language: "YOU_LANGUAGE")
 ```
 
 __Your tokens:__
-
-[token]: https://github.com/RecastAI/SDK-NodeJs/blob/master/misc/recast-ai-tokens.png "Tokens"
-
-![alt text][token]
 
 *Copy paste your request access token from your bot's settings.*
 
 __Your language__
 
 ```swift
-let bot = RecastAIClient(token : "YOUR_TOKEN", language: "en")
+let bot = SapcaiClient(token : "YOUR_TOKEN", language: "en")
 ```
 *The language is a lowercase 639-1 isocode.*
 
 ### Text analysis
 
-The *analyseText* method allows you to make a request to the Recast.AI API. The `analyseText` method is to make a **Text** request and takes a **text** as a `String` as parameter and a **language** as a `String` or a `Token` as **optional parameters**. You also need to provide a `successHandle` and a `failureHandle` functions that will be called when either the request is done or the request fails.
+The *analyseText* method allows you to make a request to the SAP Conversational AI API. The `analyseText` method is to make a **Text** request and takes a **text** as a `String` as parameter and a **language** as a `String` or a `Token` as **optional parameters**. You also need to provide a `successHandle` and a `failureHandle` functions that will be called when either the request is done or the request fails.
 If you pass a token or a language in the options parameter, it will override your default client language or token.
 
 *Please note that the length of the text is limited to 512 chars by call.*
 
 ```swift
 /**
-Make text request to Recast.AI API
+Make text request to SAP Conversational AI API
 */
 func makeRequest()
 {
@@ -80,7 +76,7 @@ __file format: .wav__
 
 ```swift
 /**
-Make File request to Recast.AI API
+Make File request to SAP Conversational AI API
 */
 func makeFileRequest()
 {
@@ -107,7 +103,7 @@ A Response is generated after a call to either *analyseText* or *analyseFile* **
 | act         | String: the act of the processed sentence           |
 | type        | String: the type of the processed sentence          |
 | sentiment   | String: the sentiment of the processed sentence     |
-| entities    | Array[[Entity](https://github.com/RecastAI/SDK-iOS/wiki/Class-Entity)]: the array of entities                |
+| entities    | Array[[Entity](https://github.com/SAPConversationalAI/SDK-iOS/wiki/Class-Entity)]: the array of entities                |
 | language    | String: the language of the input                   |
 | version     | String: the version of the json                     |
 | timestamp   | String: the timestamp at the end of the processing  |
@@ -125,11 +121,11 @@ A Response is generated after a call to either *analyseText* or *analyseFile* **
 /**
 Method called when the request was successful
 
-- parameter response: the response returned from the Recast API
+- parameter response: the response returned from the SAP Conversational AI API
 
 - returns: void
 */
-func recastRequestDone(_ response : Response)
+func sapcaiRequestDone(_ response : Response)
 {
     let intent = response.intent()
     print(intent.slug)
